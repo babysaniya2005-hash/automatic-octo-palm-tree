@@ -1,0 +1,14 @@
+import os
+from google import genai
+
+# Behtar tarika: environment variable ya apni nayi key
+API_KEY = os.getenv("GEMINI_API_KEY", "AAPKI_NAYI_API_KEY")
+
+client = genai.Client(api_key=API_KEY)
+
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents="Namaste! Main apna pehla AI test kar raha hoon.",
+)
+
+print(response.text)
